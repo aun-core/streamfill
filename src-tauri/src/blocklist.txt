@@ -1,0 +1,44 @@
+# Third-party analytics / tracking hosts. One domain per line; subdomains are blocked too.
+# Lines starting with # are ignored. Ad networks are NOT listed on purpose
+# (blocking them can break players and may break a site's terms).
+google-analytics.com
+analytics.google.com
+googletagmanager.com
+stats.g.doubleclick.net
+app-measurement.com
+connect.facebook.net
+scorecardresearch.com
+quantserve.com
+hotjar.com
+hotjar.io
+segment.io
+segment.com
+mixpanel.com
+amplitude.com
+heapanalytics.com
+fullstory.com
+mouseflow.com
+clarity.ms
+bat.bing.com
+ads-twitter.com
+analytics.twitter.com
+px.ads.linkedin.com
+snap.licdn.com
+analytics.tiktok.com
+appsflyer.com
+adjust.com
+branch.io
+nr-data.net
+chartbeat.net
+demdex.net
+omtrdc.net
+2o7.net
+mc.yandex.ru
+bluekai.com
+krxd.net
+exelator.com
+rlcdn.com
+agkn.com
+mathtag.com
+tapad.com
+crwdcntrl.net

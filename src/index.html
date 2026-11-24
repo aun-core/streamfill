@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamFill</title>
+<style>
+  :root {
+    --bg: #1d2433;
+    --ink: #eef1f6;
+    --mute: #9aa6bd;
+    --bar: #000;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 48px 32px 40px; }
+  h1 { margin: 0 0 6px; font-size: 40px; font-weight: 600; letter-spacing: -0.01em; }
+  .lead { margin: 0 0 32px; max-width: 60ch; color: var(--mute); font-size: 17px; line-height: 1.5; }
+
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; }
+
+  /* Each service is a 21:9 screen. The black bars are the point: they slide away on hover. */
+  .screen {
+    position: relative;
+    display: flex;
+    align-items: center;
+    aspect-ratio: 21 / 9;
+    padding: 0 28px;
+    overflow: hidden;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+    background: var(--c);
+  }
+  .screen::before, .screen::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 15%;
+    background: var(--bar);
+    transition: height 0.25s ease;
+  }
+  .screen::before { top: 0; }
+  .screen::after { bottom: 0; }
+  .screen:hover::before, .screen:hover::after,
+  .screen:focus-visible::before, .screen:focus-visible::after { height: 0; }
+  .screen:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  .name { display: block; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .site { display: block; margin-top: 4px; font-size: 14px; opacity: 0.8; }
+
+  .keys { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; color: var(--mute); font-size: 14px; }
+  kbd { padding: 2px 6px; border: 1px solid #3a4560; border-radius: 4px; background: #252e43; color: var(--ink); font: inherit; font-size: 13px; }
+
+  @media (max-width: 520px) { .screens { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .screen::before, .screen::after { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>StreamFill</h1>
+  <p class="lead">Pick a service. While a video plays, move the mouse to show the zoom bar, or use the shortcuts below.</p>
+
+  <nav class="screens" aria-label="Streaming services">
+    <a class="screen" style="--c:#a8322d" href="https://www.youtube.com/"><span><span class="name">YouTube</span><span class="site">youtube.com</span></span></a>
+    <a class="screen" style="--c:#17697a" href="https://www.primevideo.com/"><span><span class="name">Prime Video</span><span class="site">primevideo.com</span></span></a>
+    <a class="screen" style="--c:#c0661c" href="https://www.crunchyroll.com/"><span><span class="name">Crunchyroll</span><span class="site">crunchyroll.com</span></span></a>
+    <a class="screen" style="--c:#5a1a24" href="https://www.netflix.com/"><span><span class="name">Netflix</span><span class="site">netflix.com</span></span></a>
+    <a class="screen" style="--c:#1c3f94" href="https://www.disneyplus.com/"><span><span class="name">Disney+</span><span class="site">disneyplus.com</span></span></a>
+  </nav>
+
+  <ul class="keys">
+    <li><kbd>Alt</kbd> + <kbd>Z</kbd> fill the screen (zoom to fill)</li>
+    <li><kbd>Alt</kbd> + <kbd>E</kbd> elastic stretch (stretch edges, keep center)</li>
+    <li><kbd>Alt</kbd> + <kbd>A</kbd> toggle fullscreen ambient light</li>
+    <li><kbd>Alt</kbd> + <kbd>X</kbd> crop to 16:9, 18:9, 21:9, 32:9</li>
+    <li><kbd>Alt</kbd> + <kbd>[</kbd> <kbd>]</kbd> fine zoom</li>
+    <li><kbd>Alt</kbd> + arrows to move picture</li>
+    <li><kbd>Alt</kbd> + <kbd>R</kbd> reset all</li>
+    <li><kbd>Alt</kbd> + <kbd>H</kbd> back to start screen</li>
+    <li><kbd>F11</kbd> full screen</li>
+  </ul>
+</main>
+</body>
+</html>
