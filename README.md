@@ -1,100 +1,71 @@
 # StreamFill
 
-A small Windows app for watching streaming sites (YouTube, Prime Video, Crunchyroll, Netflix, Disney+)
-with built-in zoom-to-fill tools and third-party tracker blocking.
+A lightweight Windows desktop app for watching streaming sites (YouTube, Prime Video, Crunchyroll, Netflix, Disney+) in one distraction-free window with built-in ultrawide video tools and third-party tracker blocking.
 
-It is a thin shell: Rust + Tauri around the Microsoft Edge WebView2 engine that is already on
-Windows 10/11. There is no rendering engine of its own, no accounts, no telemetry, no sync.
-(Working name only. Choose your own name before you share or sell it; see "Rename" below.)
+Built with Rust + Tauri 2 around the Microsoft Edge WebView2 engine already included in Windows 10/11—no custom rendering engine, no accounts, no telemetry, and no sync.
 
-## 1. Install once
+## Requirements (Building from Source)
 
-- Rust (you already have `cargo`)
-- Node.js (LTS)
-- "Build Tools for Visual Studio" with the **Desktop development with C++** workload
-- WebView2 Runtime (already on most Windows 10/11 PCs)
+- [Rust](https://rustup.rs/) (`cargo`)
+- [Node.js](https://nodejs.org/) (LTS)
+- Visual Studio Build Tools with the **Desktop development with C++** workload
+- Microsoft Edge WebView2 Runtime (preinstalled on Windows 11 and most Windows 10 PCs)
 
-## 2. Run it
+## Run in Development
 
-```
+```bash
 npm install
 npm run dev
 ```
 
-The first build compiles a lot and takes several minutes. Later runs are fast.
+## Build Windows Installer
 
-## 3. Make the installer
-
-```
+```bash
 npm run build
 ```
 
-The installer appears in `src-tauri/target/release/bundle/nsis/`.
+The NSIS `.exe` installer is generated in `src-tauri/target/release/bundle/nsis/` (or your configured Cargo target directory).
 
-## Using it
+## Features & Shortcuts
 
-Pick a tile. While a video plays, move the mouse and a small bar appears at the top:
-Home, Full screen, Zoom mode (click = next mode, scroll = fine zoom), Reset, Picture.
+Pick a site on the start screen. While a video is playing, move the mouse to reveal the top control bar:
+**Home**, **Full screen**, **Zoom**, **Elastic**, **Ambience**, **Crop**, **Reset**, and **Picture ▾**.
 
-| Keys | Action |
+| Shortcut | Action |
 |---|---|
-| Alt+Z | Fill the screen (Off / Fill) |
-| Alt+X | Crop to 16:9, 18:9, 21:9, 32:9, then off |
-| Alt+[  Alt+] | Fine zoom out / in |
-| Alt+arrows | Move the picture (when it is zoomed) |
-| Alt+R | Reset zoom, pan and picture |
-| Alt+H | Back to the start screen |
-| F11 | Full screen |
+| `Alt+Z` | Toggle **Zoom to Fill** (scroll wheel on button = fine zoom) |
+| `Alt+E` | Toggle **Elastic Stretch** (scroll wheel on button = adjust edge width) |
+| `Alt+A` | Toggle **Ambient Light** (windowed 4-side glow + fullscreen side-bar glow) |
+| `Alt+X` | Cycle **Crop** aspect ratios (`16:9`, `18:9`, `21:9`, `32:9`, `4:3`, `Off`) |
+| `Alt+[` / `Alt+]` | Fine zoom out / in |
+| `Alt+Arrows` | Pan the picture while zoomed |
+| `Alt+R` | Reset all zoom, pan, filters, and effects |
+| `Alt+H` | Return to the home screen |
+| `F11` | Toggle window full screen |
 
-Settings are remembered per site. The sites' own fullscreen buttons also work.
+Settings are saved per site in `localStorage`.
 
-How the modes work: *Fill* zooms until the picture covers the player. *Crop* keeps only the middle band of
-the picture at that aspect ratio, which removes black bars that are part of the video itself
-(for example a 2.39:1 film inside a 16:9 frame: use 21:9). Only CSS transforms and filters are
-used, so it works on DRM-protected video too.
+### Picture ▾ Panel
+- **Elastic Stretch:** Adjusts the outer edge stretch zone (`80px–500px`) while keeping the center `1:1` untouched.
+- **Picture Filters:** Brightness, Contrast, and Saturation sliders.
+- **Ambient Light Directions & Controls:** Toggle Top / Right / Bottom / Left glow directions, Glow intensity, Blur, Edge Size, Spread, Spread Fade Start/Curve, Resolution (`25%–100%`), Framerate Limit (`15–60 fps`), and Text Shadow.
+- **Playback Speed & Audio Boost:** Quick speed presets (`0.5x–2x`) and Web Audio gain boost (`100%–300%`).
 
-## Tracker blocking
+## DRM Compatibility
 
-`src-tauri/src/blocklist.txt` lists third-party analytics and tracking hosts. They are blocked at the
-network level using a WebView2 start-up option, so nothing is sent to them. Add or remove lines as you like
-and rebuild.
+- **Works on all sites (including Widevine DRM — Netflix, Prime Video, Crunchyroll, Disney+):** Zoom to Fill, Crop, Pan, Picture Filters, Playback Speed, and Full screen (implemented via CSS `transform` and `filter`).
+- **Non-DRM only (YouTube):** Elastic Stretch, Ambient Light, and Audio Boost read video/audio frames directly, which browser DRM blocks on protected streams. They automatically disable on DRM-protected videos.
 
-Limits: a site's own first-party analytics (for example inside youtube.com) cannot be blocked this way
-without breaking the site. Ad networks are deliberately not listed. If a site breaks, delete the most recent
-lines you added to the blocklist. If the window opens blank, remove the `--host-resolver-rules=...`
-part in `browser_args()` in `src-tauri/src/main.rs` and tell me.
+## Tracker Blocking
 
-## Keeping it light on RAM
+`src-tauri/src/blocklist.txt` lists third-party analytics and tracking domains blocked at the DNS level via WebView2 `--host-resolver-rules`, so requests never leave your PC. Ad networks are deliberately not listed.
 
-One window, no tabs, no extensions, nothing running in the background. The player still uses the WebView2
-processes, so one open video costs about what one Edge tab on that site costs.
+## Customization
 
-## Change things
+- **Add a site:** Add its domain to `ALLOWED` in `src-tauri/src/main.rs` and add a tile in `src/index.html`. External links open in your default browser.
+- **Change shortcuts:** Edit `KEYS` at the top of `src-tauri/src/inject.js`.
+- **Branding:** Update `productName` and `identifier` in `src-tauri/tauri.conf.json`, `.title(...)` in `src-tauri/src/main.rs`, `src/index.html`, and `src-tauri/icons/`.
 
-- **Add a site:** add its domain to `ALLOWED` in `src-tauri/src/main.rs` and a tile in `src/index.html`.
-  Sites not on the list open in your normal browser.
-- **Shortcuts:** edit `KEYS` at the top of `src-tauri/src/inject.js`.
-- **Rename:** change `productName`, `identifier` (use your own, e.g. `com.yourname.appname`) in
-  `src-tauri/tauri.conf.json`, the `.title(...)` in `main.rs`, the `<title>`/`<h1>` in `index.html`, and
-  replace `src-tauri/icons/`.
+## Third-Party Acknowledgments
 
-## Not built yet
-
-Elastic Stretch, sharpness/vibrance, profiles, automatic black-bar detection, ambient glow,
-a settings screen for shortcuts, a per-site tracker toggle, license keys.
-Automatic detection and ambient glow need to read video pixels, which DRM video does not allow
-(Netflix, Prime, Crunchyroll), so they could only work on YouTube.
-
-## Known limits
-
-- The zoom is applied to the page's `<video>` element. If a site's player does not clip overflow, a zoomed
-  picture may spill past the player. Tell me which site.
-- Netflix may cap picture quality in a custom app. Test it.
-- Google may block sign-in to YouTube inside an embedded window. YouTube plays without signing in.
-- Using this with a streaming service is covered by that service's terms. Read them before you share
-  or sell the app.
-
-## Status
-
-Compile-checked on Linux against Tauri 2.12 and the zoom logic was tested in a simulated page.
-It has not been run on Windows yet, so expect to paste me an error or two.
+- Ambient Light rendering and YouTube layout integration are inspired by [youtube-ambilight](https://github.com/WesselKroos/youtube-ambilight) by Wessel Kroos (ISC/MIT License, Copyright (c) 2017 Wessel Kroos). No crash-reporting or telemetry code is included.

@@ -37,6 +37,7 @@ const ALLOWED: &[&str] = &[
     // Disney+
     "disneyplus.com",
     "disney.com",
+    "hotstar.com",
 ];
 
 fn host_allowed(host: &str) -> bool {
