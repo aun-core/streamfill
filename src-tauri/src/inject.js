@@ -588,7 +588,7 @@
   function renderAmbientFrame() {
     const v = findVideo();
     if (!v || v.readyState < 2 || !v.videoWidth || !v.videoHeight) return;
-    if (v.mediaKeys || st.elastic) {
+    if (v.mediaKeys || st.elastic || location.hostname.endsWith('hotstar.com')) {
       if (ambHost) ambHost.style.display = 'none';
       setAmbiencePageActive(false);
       return;
@@ -696,6 +696,8 @@
       ambCanvas.style.top = (vy - padT) + 'px';
       ambCanvas.style.width = cw + 'px';
       ambCanvas.style.height = ch + 'px';
+      // Cut out the exact <video> rectangle so ambient glow never covers the video even when mounted on top of opaque player backgrounds
+      ambHost.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${vx}px ${vy}px, ${vx}px ${vy + vh}px, ${vx + vw}px ${vy + vh}px, ${vx + vw}px ${vy}px, ${vx}px ${vy}px)`;
 
       // Rectangular 4-edge crossed gradient fade so glow hugs all 4 sides & corners evenly
       const fL = padL > 0 ? clamp((padL / cw) * 100 * (1 - fadeStart / 200), 2, 45) : 0;
@@ -1033,6 +1035,10 @@
 
     // 5. Ambient Light Toggle
     ui.ambBtn = btn('Ambience: Off', 'Toggle Full Screen Ambient Light (Alt+A)', () => {
+      if (location.hostname.endsWith('hotstar.com')) {
+        showToast('Ambient Light is not available on JioHotstar');
+        return;
+      }
       if (!st.ambience && drmBlock()) return;
       st.ambience = !st.ambience;
       if (st.ambience) {
@@ -1314,6 +1320,10 @@
         showToast(st.elastic ? `Edge-Elastic ON (Center 1:1, Edges ${st.edgeZone || 220}px)` : 'Elastic Stretch OFF');
         break;
       case KEYS.ambience:
+        if (location.hostname.endsWith('hotstar.com')) {
+          showToast('Ambient Light is not available on JioHotstar');
+          break;
+        }
         if (!st.ambience && drmBlock()) break;
         st.ambience = !st.ambience;
         if (st.ambience) {

@@ -1,6 +1,6 @@
 # StreamFill
 
-A lightweight Windows desktop app for watching streaming sites (YouTube, Prime Video, Crunchyroll, Netflix, Disney+) in one distraction-free window with built-in ultrawide video tools and third-party tracker blocking.
+A lightweight Windows desktop app for watching streaming sites (YouTube, Prime Video, Crunchyroll, Netflix, JioHotstar) in one distraction-free window with built-in ultrawide video tools and third-party tracker blocking.
 
 Built with Rust + Tauri 2 around the Microsoft Edge WebView2 engine already included in Windows 10/11—no custom rendering engine, no accounts, no telemetry, and no sync.
 
@@ -53,8 +53,9 @@ Settings are saved per site in `localStorage`.
 
 ## DRM Compatibility
 
-- **Works on all sites (including Widevine DRM — Netflix, Prime Video, Crunchyroll, Disney+):** Zoom to Fill, Crop, Pan, Picture Filters, Playback Speed, and Full screen (implemented via CSS `transform` and `filter`).
+- **Works on all sites (including Widevine DRM — Netflix, Prime Video, Crunchyroll, JioHotstar):** Zoom to Fill, Crop, Pan, Picture Filters, Playback Speed, and Full screen (implemented via CSS `transform` and `filter`).
 - **Non-DRM only (YouTube):** Elastic Stretch, Ambient Light, and Audio Boost read video/audio frames directly, which browser DRM blocks on protected streams. They automatically disable on DRM-protected videos.
+- **JioHotstar notes:** Ambient Light is not available on JioHotstar. Also, if a stream has black bars baked into a 16:9 video frame, use **Crop** (`Alt+X`) or **Fine Zoom** (`Alt+]` / `Alt+[`) instead of **Zoom to Fill**.
 
 ## Tracker Blocking
 
