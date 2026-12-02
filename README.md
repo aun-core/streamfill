@@ -70,3 +70,7 @@ Settings are saved per site in `localStorage`.
 ## Third-Party Acknowledgments
 
 - Ambient Light rendering and YouTube layout integration are inspired by [youtube-ambilight](https://github.com/WesselKroos/youtube-ambilight) by Wessel Kroos (ISC/MIT License, Copyright (c) 2017 Wessel Kroos). No crash-reporting or telemetry code is included.
+
+## Support & Follow
+
+If you find StreamFill useful, star the repo or follow me on GitHub: [github.com/aun-core](https://github.com/aun-core).
